@@ -213,7 +213,10 @@ before it does. In some harnesses loading the page and fronting the pane are
 separate calls, so use whatever your browser tooling offers to bring it forward,
 including when the pane is already open, and confirm the page is what the user
 is actually looking at. A navigation call that returned successfully is not
-evidence of either.
+evidence of either. **A refused one is not a failure to work around.** Some
+browsers gate the first page on an origin behind a prompt only the user can
+accept, so a call that comes back denied is consent withheld — never reach for a
+shell command to open it anyway.
 
 **Every page gets its own tab, and the pages already open stay open.** Opening
 a second page is never a reason to give up the first: the console and the pod
